@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NailedbyJasz — Booking</title>
+  <style>
+    :root{
+      --bg:#080808; --card:#0b0b0b; --pink:#ff80bf; --muted:#94a3b8;
+      --accent: #ec4899;
+    }
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);color:#e6eef8;-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:28px auto;padding:18px}
+    .grid{display:grid;gap:20px}
+    .two-col{grid-template-columns:1fr 420px}
+    .card{background:var(--card);border-radius:14px;padding:18px;border:1px solid rgba(236,72,153,0.12);box-shadow:0 6px 24px rgba(0,0,0,0.45)}
+    h1{font-size:34px;margin:0 0 6px;color:#fff}
+    p.lead{color:var(--pink);margin:4px 0 14px}
+    .muted{color:var(--muted);font-size:14px}
+    label{display:block;font-size:13px;color:#ffd7ef;margin-bottom:6px}
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {width:100%;padding:10px;border-radius:8px;background:#060606;border:1px solid rgba(255,255,255,0.04);color:#fff;box-sizing:border-box}
+    textarea{min-height:80px;resize:vertical}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;border:0;cursor:pointer}
+    .btn.ghost{background:#111;border:1px solid rgba(255,255,255,0.04)}
+    .btn.small{padding:8px 10px;font-size:14px}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    .addons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .addon{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:#050505;border:1px solid rgba(255,255,255,0.03)}
+    .hidden{display:none}
+    .error{background:rgba(220,38,38,0.08);color:#ffd7d7;padding:8px;border-radius:8px;margin-bottom:10px}
+    .success{background:rgba(16,185,129,0.08);color:#d7fff0;padding:8px;border-radius:8px;margin-bottom:10px}
+    .summary{background:#0a0a0a;border:1px solid rgba(236,72,153,0.06);padding:10px;border-radius:8px;color:#ffd7ef}
+    .hero-img{width:260px;height:160px;object-fit:cover;border-radius:10px;display:block;margin:12px auto}
+    .note{font-size:13px;color:#ffd6ec}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:900px){.two-col{grid-template-columns:1fr}.hero-img{width:100%;height:160px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header style="text-align:center;margin-bottom:18px">
+      <h1>NailedbyJasz</h1>
+      <p class="lead">Located in Tallahassee, FL 32304</p>
+      <p class="muted">My name is Kiyah, a professional nail technician specializing in high-quality polygel nail enhancements.</p>
+      <img class="hero-img" src="/mnt/data/Acuity Scheduling Template Hair Stylist Pink Acuity Template Modern Minimalistic Branding Kit.jfif" alt="branding image" />
+    </header>
+
+    <main class="grid two-col">
+      <!-- Left: booking form -->
+      <section class="card">
+        <h2 style="margin-top:0;color:var(--pink)">Book Your Appointment</h2>
+
+        <div id="messageArea"></div>
+
+        <!-- Step containers -->
+        <div id="step1">
+          <p class="note">There is a <strong>$10 non-refundable deposit</strong> required to secure your appointment.</p>
+
+          <label>Full name *</label>
+          <input id="name" type="text" placeholder="Jane Doe" />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+            <div>
+              <label>Phone *</label>
+              <input id="phone" type="tel" placeholder="(123) 456-7890" />
+            </div>
+            <div>
+              <label>Email *</label>
+              <input id="email" type="email" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div style="margin-top:14px;text-align:right">
+            <button class="btn" id="toStep2">Next</button>
+          </div>
+        </div>
+
+        <div id="step2" class="hidden">
+          <label>Select Length *</label>
+          <select id="length">
+            <option value="Extra Short">Extra Short — $25</option>
+            <option value="Short">Short — $35</option>
+            <option value="Medium" selected>Medium — $45</option>
+            <option value="Long">Long — $55</option>
+          </select>
+
+          <label style="margin-top:10px">Select Shape *</label>
+          <select id="shape">
+            <option value="Square">Square</option>
+            <option value="Almond">Almond</option>
+            <option value="Stiletto">Stiletto</option>
+          </select>
+
+          <label style="margin-top:10px">Reference Photo (optional)</label>
+          <input id="refImage" type="file" accept="image/*" />
+
+          <label style="margin-top:10px">Add-Ons <span class="note">(select at least one) *</span></label>
+          <div class="addons" id="addons">
+            <label class="addon"><input type="checkbox" value="Solid Color" data-price="5" /> Solid Color — $5</label>
+            <label class="addon"><input type="checkbox" value="French Tip Full Set" data-price="10" /> French Tip Full Set — $10</label>
+            <label class="addon"><input type="checkbox" value="Nail Art" data-price="10" /> Nail Art — $10</label>
+            <label class="addon"><input type="checkbox" value="Rhinestone Full Coverage" data-price="5" /> Rhinestone Full Coverage — $5</label>
+            <label class="addon"><input type="checkbox" value="Rhinestone French Tip" data-price="3" /> Rhinestone French Tip — $3</label>
+            <label class="addon"><input type="checkbox" value="Charms" data-price="3" /> Charms — $3</label>
+            <label class="addon"><input type="checkbox" value="3D Line Art" data-price="5" /> 3D Line Art — $5</label>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;margin-top:14px">
+            <button class="btn ghost" id="backTo1">Back</button>
+            <button class="btn" id="toStep3">Next</button>
+          </div>
+        </div>
+
+        <div id="step3" class="hidden">
+          <form id="finalForm">
+            <label>Select Date *</label>
+            <input id="date" type="date" required />
+
+            <label style="margin-top:10px">Select Time *</label>
+            <select id="time">
+              <!-- generate times 09:00 - 17:30 every 30m -->
+            </select>
+
+            <label style="margin-top:10px">Notes (optional)</label>
+            <textarea id="notes" placeholder="Anything else you want me to know?"></textarea>
+
+            <div class="summary" style="margin-top:10px">
+              <div>Selected Length: <strong id="summaryLength"></strong></div>
+              <div>Selected Shape: <strong id="summaryShape"></strong></div>
+              <div>Add-Ons: <strong id="summaryAddons"></strong></div>
+              <div style="margin-top:6px">Total Price: <strong id="summaryTotal"></strong></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;margin-top:14px">
+              <button type="button" class="btn ghost" id="backTo2">Back</button>
+              <button type="submit" class="btn" id="submitBtn">Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right: appointments / admin list -->
+      <aside class="card">
+        <h3 style="margin-top:0;color:var(--pink)">Your Appointments</h3>
+        <div id="appointmentsList" class="muted">
+          No bookings yet.
+        </div>
+
+        <div style="margin-top:12px" class="note">You will receive an email when a client submits a booking (Formspree). After reviewing, MW will text the client about acceptance and the $10 deposit.</div>
+      </aside>
+    </main>
+
+    <footer>
+      © NailedbyJasz — Booking demo
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const FORMSPREE = 'https://formspree.io/f/mwpydoqw';
+
+      // UI elements
+      const step1 = document.getElementById('step1');
+      const step2 = document.getElementById('step2');
+      const step3 = document.getElementById('step3');
+      const messageArea = document.getElementById('messageArea');
+
+      const nameIn = document.getElementById('name');
+      const phoneIn = document.getElementById('phone');
+      const emailIn = document.getElementById('email');
+
+      const lengthSel = document.getElementById('length');
+      const shapeSel = document.getElementById('shape');
+      const refImageIn = document.getElementById('refImage');
+      const addonsContainer = document.getElementById('addons');
+
+      const dateIn = document.getElementById('date');
+      const timeSel = document.getElementById('time');
+      const notesIn = document.getElementById('notes');
+
+      const toStep2Btn = document.getElementById('toStep2');
+      const toStep3Btn = document.getElementById('toStep3');
+      const backTo1Btn = document.getElementById('backTo1');
+      const backTo2Btn = document.getElementById('backTo2');
+
+      const appointmentsList = document.getElementById('appointmentsList');
+
+      const summaryLength = document.getElementById('summaryLength');
+      const summaryShape = document.getElementById('summaryShape');
+      const summaryAddons = document.getElementById('summaryAddons');
+      const summaryTotal = document.getElementById('summaryTotal');
+
+      const finalForm = document.getElementById('finalForm');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // local bookings store
+      const STORAGE_KEY = 'nail_booking_site_v1';
+      let bookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+      // initialize time slots
+      (function populateTimes(){
+        for (let h=9; h<18; h++) {
+          const hh = (h<10? '0'+h : ''+h);
+          ['00','30'].forEach(min=>{
+            const t = hh + ':' + min;
+            const opt = document.createElement('option');
+            opt.value = t; opt.textContent = t;
+            timeSel.appendChild(opt);
+          });
+        }
+      })();
+
+      // helpers
+      function showMessage(type, text){
+        messageArea.innerHTML = '<div class="'+(type==='error'?'error':'success')+'">'+text+'</div>';
+        setTimeout(()=>{ if (messageArea.contains(messageArea.firstChild)) messageArea.innerHTML = ''; }, 6000);
+      }
+
+      function showStep(n){
+        step1.classList.toggle('hidden', n!==1);
+        step2.classList.toggle('hidden', n!==2);
+        step3.classList.toggle('hidden', n!==3);
+      }
+
+      function validateStep1(){
+        const name = nameIn.value.trim();
+        const phone = phoneIn.value.trim();
+        const email = emailIn.value.trim();
+        if (!name) { showMessage('error','Please enter your name.'); return false; }
+        if (!phone && !email) { showMessage('error','Please provide a phone or email.'); return false; }
+        return true;
+      }
+
+      function validateStep2(){
+        const length = lengthSel.value;
+        const shape = shapeSel.value;
+        const checked = Array.from(addonsContainer.querySelectorAll('input[type="checkbox"]')).filter(i=>i.checked);
+        if (!length) { showMessage('error','Please select a length.'); return false; }
+        if (!shape) { showMessage('error','Please select a shape.'); return false; }
+        if (checked.length === 0) { showMessage('error','Please select at least one add-on.'); return false; }
+        return true;
+      }
+
+      function validateStep3(){
+        const date = dateIn.value;
+        const time = timeSel.value;
+        if (!date) { showMessage('error','Please choose a date.'); return false; }
+        if (!time) { showMessage('error','Please choose a time.'); return false; }
+        const selected = new Date(date + 'T' + time);
+        if (isNaN(selected.getTime())) { showMessage('error','Invalid date/time.'); return false; }
+        if (selected < new Date()) { showMessage('error','Date/time cannot be in the past.'); return false; }
+        return true;
+      }
+
+      function calcTotal(){
+        const lengthPrices = { 'Extra Short':25, 'Short':35, 'Medium':45, 'Long':55 };
+        const lengthPrice = lengthPrices[lengthSel.value] || 0;
+        const addonChecks = Array.from(addonsContainer.querySelectorAll('input[type="checkbox"]')).filter(i=>i.checked);
+        let addonTotal = 0;
+        addonChecks.forEach(i => addonTotal += Number(i.dataset.price || 0));
+        return lengthPrice + addonTotal;
+      }
+
+      function refreshAppointmentList(){
+        if (!bookings || bookings.length === 0) {
+          appointmentsList.innerHTML = '<p class="muted">No bookings yet.</p>';
+          return;
+        }
+        appointmentsList.innerHTML = '';
+        bookings.forEach(b=>{
+          const div = document.createElement('div');
+          div.style.padding='10px'; div.style.borderRadius='8px'; div.style.background='#050505'; div.style.marginBottom='10px';
+          div.innerHTML = '<strong style="color:#ff80bf">'+escapeHtml(b.name)+'</strong><div style="color:#aab4c7">'+escapeHtml(b.service)+'</div><div style="font-size:13px;color:#9fb0c8">'+escapeHtml(b.date)+' at '+escapeHtml(b.time)+'</div>';
+          if (b.refImage) div.innerHTML += '<div style="font-size:12px;color:#8f9fb2;margin-top:6px">Reference: '+escapeHtml(b.refImage)+'</div>';
+          if (b.addOns && b.addOns.length) div.innerHTML += '<div style="font-size:12px;color:#cfcfcf;margin-top:6px">Add-Ons: '+escapeHtml(b.addOns.join(', '))+'</div>';
+          const cancelBtn = document.createElement('button'); cancelBtn.textContent='Cancel'; cancelBtn.className='btn small'; cancelBtn.style.background='#b91c1c'; cancelBtn.style.marginTop='8px';
+          cancelBtn.onclick = ()=> { if (!confirm('Cancel this appointment?')) return; bookings = bookings.filter(x=>x.id!==b.id); localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings)); refreshAppointmentList(); };
+          div.appendChild(cancelBtn);
+          appointmentsList.appendChild(div);
+        });
+      }
+
+      function escapeHtml(s){ if (!s) return ''; return s.replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'})[m]; }); }
+
+      // navigation handlers
+      toStep2Btn.addEventListener('click', ()=>{
+        if (!validateStep1()) return;
+        showStep(2);
+      });
+      backTo1Btn.addEventListener('click', ()=> showStep(1));
+
+      toStep3Btn.addEventListener('click', ()=>{
+        if (!validateStep2()) return;
+        // update summary
+        summaryLength.textContent = lengthSel.value;
+        summaryShape.textContent = shapeSel.value;
+        const selectedAddons = Array.from(addonsContainer.querySelectorAll('input[type="checkbox"]')).filter(i=>i.checked).map(i=>i.value);
+        summaryAddons.textContent = selectedAddons.length ? selectedAddons.join(', ') : 'None';
+        summaryTotal.textContent = '$' + calcTotal();
+        showStep(3);
+      });
+      backTo2Btn.addEventListener('click', ()=> showStep(2));
+
+      // final form submit (send to Formspree via fetch with multipart)
+      finalForm.addEventListener('submit', async function(e){
+        e.preventDefault();
+        if (!validateStep3()) return;
+
+        submitBtn.disabled = true; submitBtn.textContent = 'Sending...';
+
+        const payload = {
+          name: nameIn.value.trim(),
+          phone: phoneIn.value.trim(),
+          email: emailIn.value.trim(),
+          length: lengthSel.value,
+          shape: shapeSel.value,
+          addOns: Array.from(addonsContainer.querySelectorAll('input[type="checkbox"]')).filter(i=>i.checked).map(i=>i.value).join(', '),
+          notes: notesIn.value.trim(),
+          date: dateIn.value,
+          time: timeSel.value,
+          total: calcTotal()
+        };
+
+        try {
+          const fd = new FormData();
+          Object.entries(payload).forEach(([k,v]) => fd.append(k, v));
+          fd.append('_subject', 'New Booking Request');
+          if (refImageIn.files && refImageIn.files[0]) fd.append('file', refImageIn.files[0], refImageIn.files[0].name);
+
+          const r = await fetch(FORMSPREE, { method:'POST', body: fd, headers: { Accept: 'application/json' } });
+          if (!r.ok) {
+            const data = await r.json().catch(()=>({}));
+            showMessage('error', data.error || 'There was a problem sending your request.');
+            submitBtn.disabled = false; submitBtn.textContent = 'Confirm Booking';
+            return;
+          }
+
+          // save locally for admin list
+          const newBooking = {
+            id: Date.now().toString(36),
+            name: payload.name,
+            phone: payload.phone,
+            email: payload.email,
+            date: payload.date,
+            time: payload.time,
+            service: `Polygel — ${payload.length} — ${payload.shape}`,
+            addOns: payload.addOns ? payload.addOns.split(',').map(s=>s.trim()) : [],
+            notes: payload.notes,
+            refImage: (refImageIn.files && refImageIn.files[0]) ? refImageIn.files[0].name : null,
+            total: payload.total
+          };
+          bookings.unshift(newBooking);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+          refreshAppointmentList();
+
+          showMessage('success','Thanks — your request is under review. You’ll get a text from MW about acceptance and the $10 deposit.');
+
+          // reset
+          submitBtn.disabled = false; submitBtn.textContent = 'Confirm Booking';
+          showStep(1);
+          nameIn.value=''; phoneIn.value=''; emailIn.value=''; lengthSel.value='Medium'; shapeSel.value='Square';
+          Array.from(addonsContainer.querySelectorAll('input[type="checkbox"]')).forEach(i=>i.checked=false);
+          refImageIn.value=''; dateIn.value=''; timeSel.value='10:00'; notesIn.value='';
+        } catch (err) {
+          console.error(err);
+          showMessage('error','Network error. Please try again.');
+          submitBtn.disabled = false; submitBtn.textContent = 'Confirm Booking';
+        }
+      });
+
+      // initial render
+      refreshAppointmentList();
+      showStep(1);
+
+    })();
+  </script>
+</body>
+</html>
